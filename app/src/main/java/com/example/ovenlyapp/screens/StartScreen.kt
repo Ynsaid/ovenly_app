@@ -1,5 +1,11 @@
 package com.example.ovenlyapp.screens
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -47,6 +53,8 @@ import com.example.ovenlyapp.ui.theme.Bg_Color_Primary
 import com.example.ovenlyapp.ui.theme.Bg_color_Second
 import com.example.ovenlyapp.ui.theme.Sub_Text_Color
 import kotlinx.coroutines.delay
+import kotlin.text.compareTo
+import kotlin.text.get
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
@@ -93,7 +101,6 @@ fun StartScreen( navController: NavController) {
                     fontFamily = FontFamily(Font(R.font.poppins_bold))
                 )
             }
-
             // Language dropdown trigger
             Column {
                 Row(
@@ -121,15 +128,7 @@ fun StartScreen( navController: NavController) {
                 ) {
                     DropdownMenuItem(
                         text = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.arrow_down_icon),
-                                    contentDescription = "EN",
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Spacer(modifier = Modifier.size(8.dp))
-                                Text(text = "English", color = Sub_Text_Color, fontSize = 14.sp, fontFamily = FontFamily(Font(R.font.poppins_regular)))
-                            }
+                            Text(text = "English", color = Sub_Text_Color, fontSize = 14.sp, fontFamily = FontFamily(Font(R.font.poppins_regular)))
                         },
                         onClick = {
                             expanded = false
@@ -137,18 +136,10 @@ fun StartScreen( navController: NavController) {
                     )
                     DropdownMenuItem(
                         text = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.arrow_down_icon),
-                                    contentDescription = "FR",
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Spacer(modifier = Modifier.size(8.dp))
-                                Text(text = "Français" , color = Sub_Text_Color, fontSize = 14.sp, fontFamily = FontFamily(Font(R.font.poppins_regular)))
-                            }
+                            Text(text = "Français" , color = Sub_Text_Color, fontSize = 14.sp, fontFamily = FontFamily(Font(R.font.poppins_regular)))
                         },
                         onClick = {
-                            expanded = false
+                            expanded = true
                             // handle language change
                         }
                     )
@@ -157,20 +148,33 @@ fun StartScreen( navController: NavController) {
         }
         Spacer(modifier = Modifier.size(64.dp))
         // images
-        Image(
-            painter = images[currentStep],
-            contentDescription = "Pizza",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .width(340.dp)
-                .height(222.dp)
-                // should put padding before clip to see border radius :/
-                .padding(horizontal = 16.dp)
-                .clip(RoundedCornerShape(54.dp))
-            ,
 
-        )
+        AnimatedContent(
+            targetState = currentStep,
+            transitionSpec = {
+                if (targetState > initialState) {
+                    slideInHorizontally { it } + fadeIn() togetherWith
+                            slideOutHorizontally { -it } + fadeOut()
+                } else {
+                    slideInHorizontally { -it } + fadeIn() togetherWith
+                            slideOutHorizontally { it } + fadeOut()
+                }
+            },
+            label = "PizzaImage"
+        ) { step ->
+            Image(
+                painter = images[step],
+                contentDescription = "Pizza",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .width(340.dp)
+                    .height(222.dp)
+                    .padding(horizontal = 16.dp)
+                    .clip(RoundedCornerShape(54.dp))
+            )
+        }
+
         Spacer(modifier = Modifier.size(64.dp))
         // Column of texts and dots stepper
         Column(
@@ -218,7 +222,7 @@ fun StartScreen( navController: NavController) {
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+
             ){
                 Text("Log in",fontSize = 14.sp, fontFamily =  FontFamily(Font(R.font.poppins_regular)))
             }
