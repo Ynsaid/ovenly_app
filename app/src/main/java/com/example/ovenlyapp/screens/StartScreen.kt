@@ -237,9 +237,7 @@ fun StartScreen( navController: NavController) {
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(
-                        horizontal = 16.dp
-                    )
+
             ){
                 Text("Sign me up" ,fontSize = 14.sp, fontFamily =  FontFamily(Font(R.font.poppins_regular)))
             }
