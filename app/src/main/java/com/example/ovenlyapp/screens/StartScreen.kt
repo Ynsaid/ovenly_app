@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -46,6 +47,7 @@ import com.example.ovenlyapp.ui.theme.Bg_Color_Primary
 import com.example.ovenlyapp.ui.theme.Bg_color_Second
 import com.example.ovenlyapp.ui.theme.Sub_Text_Color
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun StartScreen( navController: NavController) {
@@ -59,10 +61,10 @@ fun StartScreen( navController: NavController) {
         painterResource(R.drawable.image4),
     )
     val totalSteps = images.size
-    var currentStep by remember { mutableStateOf(0) }
+    var currentStep by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
         while(true){
-            delay(3000)
+            delay(3000.milliseconds)
             currentStep = (currentStep + 1) % totalSteps
         }
     }
