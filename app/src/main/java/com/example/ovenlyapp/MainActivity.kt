@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()
 
                 ) {
-                    NavHost(navController = navController, startDestination = Route.Splash){
+                    NavHost(navController = navController, startDestination = Route.Settings){
                         composable(Route.Splash){ SplashScreen(navController) }
                         composable(Route.Start){ StartScreen(navController) }
                         composable(Route.Signup){ SignUpScreen(navController) }

@@ -32,17 +32,18 @@ fun SettingsScreen() {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("Younes Aid", fontSize = 22.sp, color = Color.Black, fontFamily = FontFamily(Font(R.font.poppins_bold)))
+
             Image(
                 painter = painterResource(R.drawable.pict),
                 contentScale = ContentScale.Crop,
                 contentDescription = "Profile Picture",
                 modifier = Modifier
-                    .size(52.dp)
+                    .size(34.dp)
                     .clip(CircleShape)
             )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Younes Aid", fontSize = 16.sp, color = Color.Black, fontFamily = FontFamily(Font(R.font.poppins_bold)))
         }
 
 
