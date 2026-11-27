@@ -34,8 +34,8 @@ fun SignUpScreen(navController : NavHostController) {
     var phoneCodeExpanded by remember { mutableStateOf(false) }
     var phoneNumber by remember { mutableStateOf("") }
 
-    var containerColorBtn = if(phoneNumber.isNotEmpty()) Bg_Color_Primary else Bg_color_Second
-    var textColorBtn = if(phoneNumber.isNotEmpty()) Color.White else Sub_Text_Color
+    val containerColorBtn = if(phoneNumber.isNotEmpty()) Bg_Color_Primary else Bg_color_Second
+    val textColorBtn = if(phoneNumber.isNotEmpty()) Color.White else Sub_Text_Color
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
