@@ -1,6 +1,6 @@
 package com.example.ovenlyapp
 
-import ConfirmNumberScreen
+import com.example.ovenlyapp.screens.ConfirmNumberScreen
 import com.example.ovenlyapp.screens.DetailsScreen
 import com.example.ovenlyapp.screens.MainScreen
 import com.example.ovenlyapp.screens.SettingsScreen

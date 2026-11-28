@@ -1,4 +1,4 @@
-
+package com.example.ovenlyapp.screens
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +33,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -238,7 +239,7 @@ fun OtpInput(
             // make input focusable
             .focusRequester(focusRequester)
             .background(Bg_color_Second),
-        textStyle = androidx.compose.ui.text.TextStyle(
+        textStyle = TextStyle(
             fontSize = 18.sp,
             color = Sub_Text_Color,
             fontFamily = FontFamily(Font(R.font.poppins_bold)),
