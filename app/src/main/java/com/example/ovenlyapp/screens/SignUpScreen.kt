@@ -27,7 +27,7 @@ import com.example.ovenlyapp.ui.theme.Bg_Color_Primary
 import com.example.ovenlyapp.ui.theme.Bg_color_Second
 import com.example.ovenlyapp.ui.theme.Sub_Text_Color
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun SignUpScreen(navController : NavHostController) {
     var languageExpanded by remember { mutableStateOf(false) }
@@ -217,7 +217,7 @@ fun SignUpScreen(navController : NavHostController) {
                             phoneNumber = it
                         }
                     },
-                    colors = TextFieldDefaults.outlinedTextFieldColors(
+                    colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Bg_Color_Primary,
                         unfocusedBorderColor = Sub_Text_Color,
                     ),
