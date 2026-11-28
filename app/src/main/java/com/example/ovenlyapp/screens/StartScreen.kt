@@ -53,8 +53,6 @@ import com.example.ovenlyapp.ui.theme.Bg_Color_Primary
 import com.example.ovenlyapp.ui.theme.Bg_color_Second
 import com.example.ovenlyapp.ui.theme.Sub_Text_Color
 import kotlinx.coroutines.delay
-import kotlin.text.compareTo
-import kotlin.text.get
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
