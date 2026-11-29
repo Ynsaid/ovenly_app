@@ -46,7 +46,7 @@ fun FloatingBottomBar(
     Box(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
         // row to display all items
