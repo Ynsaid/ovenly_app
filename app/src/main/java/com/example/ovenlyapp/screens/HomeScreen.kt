@@ -57,14 +57,15 @@ import com.example.ovenlyapp.ui.theme.White
 fun HomeScreen(navController: NavHostController) {
     var searchText by remember { mutableStateOf("") }
     var selectedIndex by remember { mutableIntStateOf(0) }
+
     /* ------- logic -------
     * Head of the screen :: Location and profile
     * Search input with filter icon
     * Special offers card with image and text
     * Navbar with :: Home,Cataloge ,Cart, Favorite, Settings
     * Populair Pizza Navigations btns
-    *
     * */
+
     Column(
         modifier = Modifier.fillMaxSize()
     ) {

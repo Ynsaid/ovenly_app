@@ -111,6 +111,8 @@ fun SettingsScreen() {
         SettingsItem("App Preferences", null, R.drawable.settings_icon)
         SettingsItem("Support", null, R.drawable.baseline_call_24)
         SettingsItem("About Ovenly", "Passion for pizza explained", R.drawable.info_icon)
+        Spacer(modifier = Modifier.height(28.dp))
+        SettingsItem("About Ovenly", "Passion for pizza explained", R.drawable.info_icon)
     }
 }
 

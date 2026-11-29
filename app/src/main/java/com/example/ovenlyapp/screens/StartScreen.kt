@@ -29,7 +29,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
-
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +56,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun StartScreen( navController: NavController) {
+
     var expanded by remember { mutableStateOf(false) }
     // to set list of images to painter should use painterResource in list
     val images = listOf(
@@ -216,7 +216,7 @@ fun StartScreen( navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ){
             Button(
-                onClick = { /*TODO*/ },
+                onClick = { navController.navigate(Route.Main) },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Bg_Color_Primary,
                     contentColor = Color.White
