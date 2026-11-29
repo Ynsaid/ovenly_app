@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
                         composable(Route.ConfirmNumber){ ConfirmNumberScreen(navController) }
                         composable(Route.Main){ MainScreen() }
                         composable(Route.Details){ DetailsScreen() }
-                        composable(Route.Settings){ SettingsScreen() }
+                        composable(Route.Settings){ SettingsScreen(navController) }
                     }
 
                 }

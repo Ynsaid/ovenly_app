@@ -34,15 +34,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.ovenlyapp.R
 import com.example.ovenlyapp.Route
 import com.example.ovenlyapp.components.FloatingBottomBar
 
+
 @Composable
 fun MainScreen() {
-    val innerNavController = rememberNavController()
-    var selectedIndex by remember { mutableIntStateOf(0) }
+
     val navController = rememberNavController()
 
     val navItems = listOf(
@@ -53,53 +54,71 @@ fun MainScreen() {
         Route.Settings
     )
 
+    // Track the current destination
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+
+    val selectedIndex = navItems.indexOf(currentRoute).coerceAtLeast(0)
+
     Scaffold(
         bottomBar = {
             FloatingBottomBar(
                 selectedIndex = selectedIndex,
                 onItemSelected = { index ->
-                    selectedIndex = index
-                    innerNavController.navigate(navItems[index]) {
-                        popUpTo(innerNavController.graph.startDestinationId) {
+
+                    val destination = navItems[index]
+
+                    navController.navigate(destination) {
+                        popUpTo(navController.graph.startDestinationId) {
                             saveState = true
                         }
+
                         launchSingleTop = true
                         restoreState = true
                     }
                 }
             )
         }
-    ) { padding ->
+    ) { innerPadding ->
+
         NavHost(
-            navController = innerNavController,
+            navController = navController,
             startDestination = Route.Home,
-            modifier = Modifier.padding(padding)
+            modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Route.Home) { HomeScreen(navController) }
-            composable(route = Route.Login) {
+
+            composable(Route.Home) {
+                HomeScreen(navController)
+            }
+
+            composable(Route.Login) {
                 LoginScreen(navController = navController)
             }
+
             composable("Explore") {
                 Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-                )
-                {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
-                ){
-                    Text(
-                        text = "Soon",
-                        color = Color.Black,
-                        fontSize = 24.sp,
-                        fontFamily = FontFamily(Font(R.font.poppins_bold)),
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = "Soon",
+                            color = Color.Black,
+                            fontSize = 24.sp,
+                            fontFamily = FontFamily(
+                                Font(R.font.poppins_bold)
+                            )
                         )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    PizzaLoadingAnimation()
+
+                        Spacer(Modifier.width(8.dp))
+                        PizzaLoadingAnimation()
+                    }
                 }
             }
-            }
+
             composable("Cart") {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -108,43 +127,53 @@ fun MainScreen() {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center
-                    ){
+                    ) {
                         Text(
                             text = "Soon",
                             color = Color.Black,
                             fontSize = 24.sp,
-                            fontFamily = FontFamily(Font(R.font.poppins_bold)),
-
+                            fontFamily = FontFamily(
+                                Font(R.font.poppins_bold)
+                            )
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Spacer(Modifier.width(8.dp))
                         PizzaLoadingAnimation()
                     }
-
                 }
             }
-            composable("Favorites") {  Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
-                ){
-                    Text(
-                        text = "Soon",
-                        color = Color.Black,
-                        fontSize = 24.sp,
-                        fontFamily = FontFamily(Font(R.font.poppins_bold)),
 
+            composable("Favorites") {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = "Soon",
+                            color = Color.Black,
+                            fontSize = 24.sp,
+                            fontFamily = FontFamily(
+                                Font(R.font.poppins_bold)
+                            )
                         )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    PizzaLoadingAnimation()
+
+                        Spacer(Modifier.width(8.dp))
+                        PizzaLoadingAnimation()
+                    }
                 }
-            } }
-            composable(Route.Settings){ SettingsScreen() }
+            }
+
+            composable(Route.Settings) {
+                SettingsScreen(navController)
+            }
         }
     }
 }
+
 
 sealed class BottomNavItem {
     data class VectorIcon(val icon: ImageVector) : BottomNavItem()
