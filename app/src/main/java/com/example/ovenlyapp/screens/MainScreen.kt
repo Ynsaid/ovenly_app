@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -42,7 +43,7 @@ import com.example.ovenlyapp.components.FloatingBottomBar
 
 
 @Composable
-fun MainScreen() {
+fun MainScreen(rootNavController: NavController) {
 
     val navController = rememberNavController()
 
@@ -91,9 +92,7 @@ fun MainScreen() {
                 HomeScreen(navController)
             }
 
-            composable(Route.Login) {
-                LoginScreen(navController = navController)
-            }
+
 
             composable("Explore") {
                 Box(
@@ -168,7 +167,7 @@ fun MainScreen() {
             }
 
             composable(Route.Settings) {
-                SettingsScreen(navController)
+                SettingsScreen(rootNavController)
             }
         }
     }

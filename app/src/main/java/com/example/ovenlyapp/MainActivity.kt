@@ -36,9 +36,10 @@ class MainActivity : ComponentActivity() {
                         composable(Route.Splash){ SplashScreen(navController) }
                         composable(Route.Start){ StartScreen(navController) }
                         composable(Route.Login){ LoginScreen(navController) }
+
                         composable(Route.Signup){ SignUpScreen(navController) }
                         composable(Route.ConfirmNumber){ ConfirmNumberScreen(navController) }
-                        composable(Route.Main){ MainScreen() }
+                        composable(Route.Main){ MainScreen(navController) }
                         composable(Route.Details){ DetailsScreen() }
                         composable(Route.Settings){ SettingsScreen(navController) }
                     }

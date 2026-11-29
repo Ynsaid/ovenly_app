@@ -122,7 +122,9 @@ fun SettingsScreen(navController: NavController) {
         SettingsItem(
             title = "Log out",
             onClick = {
-                navController.navigate(Route.Login)
+                navController.navigate(Route.Login) {
+                    popUpTo(0) { inclusive = true }
+                }
             }
         )
     }
