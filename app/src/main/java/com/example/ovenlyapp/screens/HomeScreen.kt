@@ -75,8 +75,6 @@ fun HomeScreen(navController: NavHostController) {
         contentPadding = PaddingValues(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-
-        // الموقع والإشعارات
         item {
             Row(
                 modifier = Modifier
@@ -136,8 +134,6 @@ fun HomeScreen(navController: NavHostController) {
                 }
             }
         }
-
-        // شريط البحث
         item {
             SearchBar(
                 searchText = searchText,
@@ -147,8 +143,6 @@ fun HomeScreen(navController: NavHostController) {
                 }
             )
         }
-
-        // بطاقة العرض الخاص
         item {
             Box(
                 modifier = Modifier
@@ -228,8 +222,6 @@ fun HomeScreen(navController: NavHostController) {
                 }
             }
         }
-
-        // عنوان Popular Pizza
         item {
             Row(
                 modifier = Modifier
@@ -252,8 +244,6 @@ fun HomeScreen(navController: NavHostController) {
                 )
             }
         }
-
-        // أزرار التصنيفات
         item {
             Row(
                 modifier = Modifier
@@ -268,8 +258,6 @@ fun HomeScreen(navController: NavHostController) {
                 )
             }
         }
-
-        // بطاقات البيتزا
         items(
             items = selectedList,
             key = { it }
