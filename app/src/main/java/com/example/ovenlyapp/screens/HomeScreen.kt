@@ -178,10 +178,9 @@ fun HomeScreen(navController: NavHostController) {
                         ),
                         shape = RoundedCornerShape(50.dp),
                         modifier = Modifier
-                            .width(94.dp)
                             .height(34.dp)
                     ) {
-                        Text("Order Now", fontSize = 8.sp, textAlign = TextAlign.Center)
+                        Text("Order now", fontSize = 12.sp, textAlign = TextAlign.Center)
                     }
                 }
 
