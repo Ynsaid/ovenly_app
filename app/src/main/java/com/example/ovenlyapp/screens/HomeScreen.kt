@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.ovenlyapp.R
 import com.example.ovenlyapp.Route
+import com.example.ovenlyapp.components.SearchBar
 import com.example.ovenlyapp.ui.theme.Bg_Color_Primary
 import com.example.ovenlyapp.ui.theme.Bg_color_Second
 import com.example.ovenlyapp.ui.theme.Black
@@ -272,53 +273,6 @@ fun HomeScreen(navController: NavHostController) {
             }
         }
     }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun SearchBar(
-    searchText: String,
-    onSearchTextChange: (String) -> Unit,
-    onFilterClick: () -> Unit
-) {
-    OutlinedTextField(
-        value = searchText,
-        onValueChange = onSearchTextChange,
-        placeholder = {
-            Text(text = "Search your favourite pizza")
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(50.dp),
-        singleLine = true,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = Bg_color_Second,
-            unfocusedContainerColor = Bg_color_Second,
-            focusedBorderColor = Bg_Color_Primary,
-            unfocusedBorderColor = Color.Transparent
-        ),
-        trailingIcon = {
-            Icon(
-                painter = painterResource(id = R.drawable.filter_icon),
-                contentDescription = "Filter",
-                modifier = Modifier
-                    .size(24.dp)
-                    .clickable {
-                        onFilterClick()
-                    },
-                tint = Color.Black
-            )
-        },
-        leadingIcon = {
-            Icon(
-                painter = painterResource(id = R.drawable.search_icon),
-                contentDescription = "Search",
-                modifier = Modifier.size(24.dp),
-                tint = Sub_Text_Color
-            )
-        }
-    )
 }
 
 @Composable
