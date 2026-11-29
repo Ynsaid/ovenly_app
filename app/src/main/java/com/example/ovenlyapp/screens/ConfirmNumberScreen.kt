@@ -245,7 +245,7 @@ fun OtpInput(
             fontFamily = FontFamily(Font(R.font.poppins_bold)),
             textAlign = TextAlign.Center
         ),
-        // hide text like password 
+        // hide text like password
         visualTransformation = PasswordVisualTransformation(),
         singleLine = true,
         colors = TextFieldDefaults.textFieldColors(
@@ -257,42 +257,3 @@ fun OtpInput(
         )
     )
 }
-
-//@Composable
-//fun TwoToneProgressIndicator() {
-//    val infiniteTransition = rememberInfiniteTransition(label = "")
-//
-//    val angle by infiniteTransition.animateFloat(
-//        initialValue = 0f,
-//        targetValue = 360f,
-//        animationSpec = infiniteRepeatable(
-//            animation = tween(durationMillis = 1000, easing = LinearEasing),
-//            repeatMode = RepeatMode.Restart
-//        ),
-//        label = ""
-//    )
-//
-//    Canvas(modifier = Modifier.size(48.dp)) {
-//        val stroke = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
-//
-//        // Background arc (white)
-//        drawArc(
-//            color = Color.White,
-//            startAngle = angle,
-//            sweepAngle = 270f,
-//            useCenter = false,
-//            style = stroke
-//        )
-//
-//        // Foreground arc (red)
-//        drawArc(
-//            color = Color(0xFFB3472C),
-//            startAngle = angle + 270f,
-//            sweepAngle = 90f,
-//            useCenter = false,
-//            style = stroke
-//        )
-//    }
-//}
-
-

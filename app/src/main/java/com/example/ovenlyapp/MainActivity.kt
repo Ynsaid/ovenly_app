@@ -29,21 +29,17 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             OvenlyAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()
-
                 ) {
                     NavHost(navController = navController, startDestination = Route.Settings){
                         composable(Route.Splash){ SplashScreen(navController) }
                         composable(Route.Start){ StartScreen(navController) }
                         composable(Route.Signup){ SignUpScreen(navController) }
                         composable(Route.ConfirmNumber){ ConfirmNumberScreen(navController) }
-
                         // should when access to main screen that have the navbar can i go to every page i put it in
                         composable(Route.Main){ MainScreen() }
                         composable(Route.Details){ DetailsScreen() }
                         composable(Route.Settings){ SettingsScreen() }
-
                     }
-
                 }
             }
         }

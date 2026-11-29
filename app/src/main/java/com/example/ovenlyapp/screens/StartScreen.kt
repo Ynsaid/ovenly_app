@@ -58,22 +58,25 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun StartScreen( navController: NavController) {
     var expanded by remember { mutableStateOf(false) }
-
+    // to set list of images to painter should use painterResource in list
     val images = listOf(
-        // to set list of images to painter should use painterResource in list
         painterResource(R.drawable.pizza_img),
         painterResource(R.drawable.image),
         painterResource(R.drawable.image2),
         painterResource(R.drawable.image4),
     )
+
     val totalSteps = images.size
     var currentStep by remember { mutableIntStateOf(0) }
+
     LaunchedEffect(Unit) {
         while(true){
             delay(3000.milliseconds)
             currentStep = (currentStep + 1) % totalSteps
         }
     }
+
+
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
