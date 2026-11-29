@@ -2,6 +2,7 @@ package com.example.ovenlyapp
 
 import com.example.ovenlyapp.screens.ConfirmNumberScreen
 import com.example.ovenlyapp.screens.DetailsScreen
+import com.example.ovenlyapp.screens.LoginScreen
 import com.example.ovenlyapp.screens.MainScreen
 import com.example.ovenlyapp.screens.SettingsScreen
 import com.example.ovenlyapp.screens.SignUpScreen
@@ -34,6 +35,7 @@ class MainActivity : ComponentActivity() {
                     NavHost(navController = navController, startDestination = Route.Splash){
                         composable(Route.Splash){ SplashScreen(navController) }
                         composable(Route.Start){ StartScreen(navController) }
+                        composable(Route.Login){ LoginScreen(navController) }
                         composable(Route.Signup){ SignUpScreen(navController) }
                         composable(Route.ConfirmNumber){ ConfirmNumberScreen(navController) }
                         composable(Route.Main){ MainScreen() }

@@ -57,8 +57,7 @@ fun SettingsScreen() {
         ) {
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 16.dp),
+                    .fillMaxSize(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -90,7 +89,7 @@ fun SettingsScreen() {
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         // Quick actions row
         Row(
@@ -102,7 +101,7 @@ fun SettingsScreen() {
             QuickActionItem("Orders", R.drawable.received)
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Menu items
         SettingsItem("Promotions", "Exclusive deals for you", R.drawable.offer_icon)

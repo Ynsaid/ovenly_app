@@ -76,10 +76,15 @@ fun MainScreen() {
             modifier = Modifier.padding(padding)
         ) {
             composable(Route.Home) { HomeScreen(navController) }
-            composable("Explore") {  Box(
+            composable(route = Route.Login) {
+                LoginScreen(navController = navController)
+            }
+            composable("Explore") {
+                Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
-            ) {
+                )
+                {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center

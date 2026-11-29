@@ -216,7 +216,7 @@ fun StartScreen( navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ){
             Button(
-                onClick = { navController.navigate(Route.Main) },
+                onClick = { navController.navigate(Route.Login) },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Bg_Color_Primary,
                     contentColor = Color.White
