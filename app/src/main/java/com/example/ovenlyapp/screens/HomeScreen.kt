@@ -20,6 +20,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -127,11 +131,22 @@ fun HomeScreen(navController: NavHostController) {
                         .background(Bg_color_Second),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.notifications_icon),
-                        contentDescription = "Notifications",
-                        modifier = Modifier.size(40.dp)
-                    )
+                    BadgedBox(
+                        badge = {
+                            Badge(
+                                containerColor = Bg_Color_Primary
+                            ) {
+                                Text(text = "3", color = Color.White, fontSize = 8.sp)
+                            }
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Notifications,
+                            contentDescription = "Notifications",
+                            tint = Bg_Color_Primary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
             }
         }

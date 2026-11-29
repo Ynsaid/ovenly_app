@@ -44,6 +44,7 @@ fun MainScreen() {
     val innerNavController = rememberNavController()
     var selectedIndex by remember { mutableIntStateOf(0) }
     val navController = rememberNavController()
+
     val navItems = listOf(
         Route.Home,
         "Explore",
@@ -75,7 +76,6 @@ fun MainScreen() {
             modifier = Modifier.padding(padding)
         ) {
             composable(Route.Home) { HomeScreen(navController) }
-
             composable("Explore") {  Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -89,12 +89,10 @@ fun MainScreen() {
                         color = Color.Black,
                         fontSize = 24.sp,
                         fontFamily = FontFamily(Font(R.font.poppins_bold)),
-
                         )
                     Spacer(modifier = Modifier.width(8.dp))
                     PizzaLoadingAnimation()
                 }
-
             }
             }
             composable("Cart") {
@@ -119,7 +117,6 @@ fun MainScreen() {
 
                 }
             }
-
             composable("Favorites") {  Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -138,7 +135,6 @@ fun MainScreen() {
                     Spacer(modifier = Modifier.width(8.dp))
                     PizzaLoadingAnimation()
                 }
-
             } }
             composable(Route.Settings){ SettingsScreen() }
         }
