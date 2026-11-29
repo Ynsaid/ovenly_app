@@ -46,6 +46,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ovenlyapp.R
 import com.example.ovenlyapp.Route
+import com.example.ovenlyapp.components.FloatingBottomBar
 
 @Composable
 fun MainScreen() {
@@ -157,83 +158,7 @@ sealed class BottomNavItem {
     data class VectorIcon(val icon: ImageVector) : BottomNavItem()
     data class DrawableIcon(@param:DrawableRes val resId: Int) : BottomNavItem()
 }
-@Composable
-fun FloatingBottomBar(
-    selectedIndex: Int,
-    onItemSelected: (Int) -> Unit
-) {
-    // Icons.Default is ImageVector and R.drawble is int so we have issues
-    // to fix this issus we should use  sealed class
 
-    val items = listOf(
-        BottomNavItem.VectorIcon(Icons.Default.Home),
-        BottomNavItem.DrawableIcon(R.drawable.menu_book_icon),
-        BottomNavItem.DrawableIcon(R.drawable.bag_icon),
-        BottomNavItem.DrawableIcon(R.drawable.favorite_icon),
-        BottomNavItem.DrawableIcon(R.drawable.person_icon)
-    )
-
-    val bgColor = Color(0xFF121212) // bg of navBar
-    val selectedColor = Color(0xFF9B4C2C) // color of selected item
-    val unselectedColor = Color.Gray // color of unselected item
-
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
-        contentAlignment = Alignment.BottomCenter
-    ) {
-        // row to display all items
-        Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(50))
-                .background(bgColor)
-                .padding(vertical = 12.dp, horizontal = 20.dp)
-                .fillMaxWidth(0.95f),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // loop to display all items
-            items.forEachIndexed { index, item ->
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clickable { onItemSelected(index) }
-                ) {
-                    if (index == selectedIndex) {
-                        Box(
-                            modifier = Modifier
-                                .size(36.dp)
-                                .background(Color.White, CircleShape)
-                        )
-                    }
-
-                    when (item) {
-                        is BottomNavItem.VectorIcon -> {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = null,
-                                tint = if (index == selectedIndex) selectedColor else unselectedColor,
-                                modifier = Modifier.size(if (index == selectedIndex) 20.dp else 24.dp)
-                            )
-                        }
-
-                        is BottomNavItem.DrawableIcon -> {
-                            Icon(
-                                painter = painterResource(id = item.resId),
-                                contentDescription = null,
-                                tint = if (index == selectedIndex) selectedColor else unselectedColor,
-                                modifier = Modifier.size(if (index == selectedIndex) 20.dp else 24.dp)
-                            )
-                        }
-                    }
-                }
-            }
-
-        }
-    }
-}
 @Composable
 fun PizzaLoadingAnimation() {
     val infiniteTransition = rememberInfiniteTransition(label = "rotation")
